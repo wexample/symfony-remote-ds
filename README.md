@@ -1,6 +1,6 @@
 # symfony-remote-ds
 
-Version: 4.0.26
+Version: 4.0.27
 
 Design-system screens to watch and test the remotes of a Symfony app
 
