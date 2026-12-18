@@ -3,7 +3,7 @@
   "description": "Design-system screens to watch and test the remotes of a Symfony app",
   "type": "library",
   "license": "MIT",
-  "version": "4.0.45",
+  "version": "4.0.46",
   "autoload": {
     "psr-4": {
       "Wexample\\SymfonyRemoteDs\\": "src/"
@@ -25,7 +25,7 @@
     "wexample/symfony-api": ">=26.0.0",
     "wexample/symfony-design-system": ">=61.0.0",
     "wexample/symfony-helpers": ">=20.0.0",
-    "wexample/symfony-loader": ">=37.0.0",
+    "wexample/symfony-loader": ">=38.0.0",
     "wexample/symfony-remote": ">=2.4.0"
   },
   "require-dev": {
