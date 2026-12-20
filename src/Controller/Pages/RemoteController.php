@@ -6,6 +6,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Wexample\PhpRemote\Class\RemoteRegistry;
+use Wexample\SymfonyDesignSystem\Attribute\MenuItem;
 use Wexample\SymfonyLoader\Controller\AbstractPagesController;
 use Wexample\SymfonyRemoteDs\Security\RemoteAccessVoter;
 use Wexample\SymfonyRemoteDs\Traits\SymfonyRemoteDsBundleClassTrait;
@@ -23,7 +24,11 @@ final class RemoteController extends AbstractPagesController
 
     public const string ROUTE_INDEX = 'remote_index';
 
+    /** The menu group of the remotes: this page first, then what another bundle shows of them. */
+    public const string MENU_GROUP = 'remote';
+
     #[Route(path: '', name: 'index')]
+    #[MenuItem(self::MENU_GROUP, 0)]
     public function index(RemoteRegistry $registry): Response
     {
         return $this->renderPage('index', [

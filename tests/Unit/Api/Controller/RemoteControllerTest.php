@@ -3,7 +3,9 @@
 namespace Wexample\SymfonyRemoteDs\Tests\Unit\Api\Controller;
 
 use PHPUnit\Framework\TestCase;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Wexample\PhpRemote\Class\RemoteRegistry;
+use Wexample\PhpRemote\Class\RemoteReporter;
 use Wexample\PhpRemote\Class\RemoteStatus;
 use Wexample\SymfonyRemoteDs\Api\Controller\RemoteController;
 use Wexample\SymfonyRemoteDs\Tests\Fixtures\FixedRemote;
@@ -37,6 +39,29 @@ class RemoteControllerTest extends TestCase
 
         $this->assertSame('unconfigured', $envelope['data']['state']);
         $this->assertSame('Missing: base_url.', $envelope['data']['message']);
+    }
+
+    public function testLookingAtARemoteThatIsDownTellsNobody(): void
+    {
+        $dispatcher = new class () implements EventDispatcherInterface {
+            /** @var list<object> */
+            public array $events = [];
+
+            public function dispatch(object $event): object
+            {
+                $this->events[] = $event;
+
+                return $event;
+            }
+        };
+        $this->registry = new RemoteRegistry([new FixedRemote('billing', RemoteStatus::down('No answer.'))], new RemoteReporter($dispatcher));
+
+        $envelope = $this->call('billing');
+
+        $this->assertSame('down', $envelope['data']['state']);
+        $this->assertSame('No answer.', $envelope['data']['message']);
+        // The registry's own check would have reported it, and the page opened an incident.
+        $this->assertSame([], $dispatcher->events);
     }
 
     public function testAnUnknownRemoteIsAnError(): void
